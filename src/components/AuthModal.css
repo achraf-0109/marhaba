@@ -1,0 +1,117 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 26, 26, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 30px;
+  background: linear-gradient(135deg, #FBF9F6 0%, #FFFFFF 100%);
+  border: 1px solid var(--color-gold);
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(193, 39, 45, 0.15);
+  overflow: hidden;
+}
+
+/* Decorative red top bar for the modal */
+.modal-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(90deg, var(--color-red), var(--color-gold));
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  padding: 4px;
+}
+
+.modal-close:hover {
+  color: var(--color-red);
+  background: rgba(193, 39, 45, 0.1);
+}
+
+.modal-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.modal-header h2 {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  margin-bottom: 5px;
+}
+
+.modal-header p {
+  color: var(--color-text-muted);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-form label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--color-red-dark);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Refined custom inputs for Auth */
+.custom-input, .custom-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--color-obsidian);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.custom-input:focus, .custom-select:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+  background: white;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 15px;
+  font-size: 1.1rem;
+  padding: 14px;
+}

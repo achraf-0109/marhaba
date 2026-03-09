@@ -1,0 +1,60 @@
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.history-card {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+  border-top: 4px solid transparent;
+}
+
+.border-top-red { border-top-color: var(--color-red); }
+.border-top-gold { border-top-color: var(--color-gold); }
+.border-top-dark { border-top-color: var(--color-red-dark); }
+
+.history-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.bg-red-subtle {
+  background: rgba(193, 39, 45, 0.1);
+  color: var(--color-red);
+}
+
+.bg-gold-subtle {
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--color-gold-dark);
+}
+
+.bg-dark-subtle {
+  background: rgba(147, 25, 32, 0.1);
+  color: var(--color-red-dark);
+}
+
+.history-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+}
+
+.history-card p {
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.history-btn {
+  margin-top: 15px;
+}

@@ -1,0 +1,70 @@
+.error-panel-wrapper {
+  margin: 15px 0;
+  width: 100%;
+}
+
+.error-panel {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 20px;
+  background: rgba(193, 39, 45, 0.08);
+  border: 1px solid rgba(193, 39, 45, 0.3);
+  border-left: 5px solid var(--color-red);
+  border-radius: 12px;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(193, 39, 45, 0.1);
+}
+
+.error-icon {
+  color: var(--color-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.error-content {
+  flex: 1;
+}
+
+.error-content h4 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-red-dark);
+}
+
+.error-content p {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.error-close {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  border-radius: 50%;
+}
+
+.error-close:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--color-obsidian);
+}
+
+/* Animations included in index.css but added here for safety */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}

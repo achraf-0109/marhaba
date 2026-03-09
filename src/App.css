@@ -1,0 +1,11 @@
+/* App.css left intentionally mostly empty as we use index.css for global styles */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+}
