@@ -95,34 +95,58 @@
 }
 
 .results-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 25px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px;
   width: 100%;
   justify-content: center;
+  overflow-x: auto;
+  padding: 20px 0 40px;
+  scrollbar-width: none; /* Hide scrollbar for Chrome/Safari */
+}
+
+.results-grid::-webkit-scrollbar {
+  display: none;
 }
 
 .result-card-compact {
   cursor: pointer;
   position: relative;
-  border-radius: 20px;
+  border-radius: 24px;
   overflow: hidden;
-  height: 280px;
+  height: 320px;
+  width: 240px;
+  flex-shrink: 0;
   border: 1px solid var(--glass-border);
   background: var(--glass-bg);
   transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  animation: float 6s ease-in-out infinite;
+  margin: 30px 0;
+}
+
+.result-card-compact:nth-child(even) {
+  animation-delay: -3s;
 }
 
 .result-card-compact:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(193, 39, 45, 0.2);
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 25px 50px rgba(193, 39, 45, 0.25);
   border-color: var(--color-gold);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
 }
 
 .result-image-square {
   width: 100%;
   height: 100%;
   position: relative;
+  background: linear-gradient(135deg, var(--color-obsidian) 0%, var(--color-red-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .result-image-square img {
@@ -130,6 +154,7 @@
   height: 100%;
   object-fit: cover;
   transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+  background: transparent;
 }
 
 .result-card-compact:hover .result-image-square img {
@@ -138,25 +163,76 @@
 
 .card-overlay {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 30px 20px 20px;
-  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 60%, transparent 100%);
+  inset: 0;
+  padding: 30px 20px 25px;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.1) 100%);
   color: white;
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: all 0.3s ease;
 }
 
 .card-overlay h4 {
   font-family: var(--font-serif);
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   margin: 0;
   color: white;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  line-height: 1.2;
 }
 
-/* Place Detail Modal */
+/* Place Detail Sliding Body */
+.place-detail-body-slide {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+  opacity: 0;
+}
+
+.place-detail-body-slide.is-open {
+  max-height: 800px;
+  opacity: 1;
+}
+
+/* Badge becomes interactive toggle */
+.place-title-badge {
+  position: absolute;
+  bottom: -20px;
+  left: 30px;
+  background: white;
+  padding: 15px 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  border-left: 4px solid var(--color-gold);
+  cursor: pointer;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  user-select: none;
+}
+
+.place-title-badge:hover {
+  box-shadow: 0 14px 32px rgba(0,0,0,0.2);
+  transform: translateY(-2px);
+}
+
+.badge-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge-chevron {
+  font-size: 0.75rem;
+  color: var(--color-gold);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-block;
+}
+
+.badge-chevron.rotated {
+  transform: rotate(180deg);
+}
+
 .place-detail-modal {
   max-width: 600px;
   max-height: 92vh;
@@ -190,22 +266,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.place-title-badge {
-  position: absolute;
-  bottom: -20px;
-  left: 30px;
-  background: white;
-  padding: 15px 30px;
-  border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-  border-left: 4px solid var(--color-gold);
-}
-
-.place-title-badge h2 {
-  margin: 0;
-  color: var(--color-obsidian);
 }
 
 .place-detail-body {
@@ -273,6 +333,21 @@
   position: relative;
   background: #f0f0f0;
   min-height: 200px;
+}
+
+.map-crop-container {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.map-crop-container iframe {
+  position: absolute;
+  top: -85px; /* Shifting the directions panel out of view */
+  left: 0;
+  width: 100%;
 }
 
 .map-loading-overlay {

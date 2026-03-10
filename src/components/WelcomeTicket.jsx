@@ -29,9 +29,7 @@ const WelcomeTicket = () => {
             {/* The Ticket Layout */}
             <div className="boarding-pass-layout">
               <div className="pass-header">
-                <div className="morocco-flag">
-                  <div className="flag-star"></div>
-                </div>
+                <div className="morocco-flag"></div>
                 <h3>Royal Moroccan Airways</h3>
               </div>
               
