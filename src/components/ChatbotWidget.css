@@ -335,12 +335,172 @@
   box-shadow: 0 6px 15px rgba(193, 39, 45, 0.3);
 }
 
-/* Mobile Responsiveness for Chatbot Widget */
-@media (max-width: 480px) {
-  .chat-window {
-    width: calc(100vw - 40px);
-    right: 20px;
-    bottom: 90px;
-    height: 400px;
-  }
+/* ─── Mode Selection Menu (Radial Fly-up) ─── */
+.mode-selection-menu {
+  position: absolute;
+  bottom: 80px;
+  right: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mode-selection-menu.open {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mode-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid var(--color-gold);
+  background: white;
+  color: var(--color-obsidian);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transform: translateY(20px) scale(0.5);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mode-selection-menu.open .mode-btn {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.text-mode-btn { transition-delay: 0.1s; }
+.audio-mode-btn { transition-delay: 0.2s; }
+
+.mode-btn:hover {
+  background: var(--color-gold);
+  color: white;
+  transform: scale(1.1);
+}
+
+/* ─── Audio Mode Overlay & Waves ─── */
+.audio-mode-overlay {
+  position: absolute;
+  bottom: 100px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 300px;
+}
+
+.audio-visualizer-container {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.audio-status-icon {
+  z-index: 5;
+  background: white;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  border: 3px solid var(--color-gold);
+}
+
+.wave-circle {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border: 2px solid var(--color-red);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wave-circle.active {
+  animation: wave-pulse 2s infinite ease-out;
+}
+
+.wave-circle.delay-1 { animation-delay: 0.5s; }
+.wave-circle.delay-2 { animation-delay: 1s; }
+
+@keyframes wave-pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(3.5); opacity: 0; }
+}
+
+.audio-hint-text {
+  margin-top: 20px;
+  font-family: var(--font-serif);
+  color: var(--color-obsidian);
+  font-weight: 600;
+  text-align: center;
+  background: rgba(255,255,255,0.8);
+  padding: 5px 15px;
+  border-radius: 20px;
+}
+
+.stop-audio-btn {
+  margin-top: 15px;
+  background: var(--color-obsidian);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.3s;
+}
+
+.stop-audio-btn:hover { background: #333; }
+
+.text-gold { color: var(--color-gold); }
+.text-red { color: var(--color-red); }
+.text-grey { color: #888; }
+
+
+/* ─── Spinner / Loading ─── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.spin-icon {
+  animation: spin 0.9s linear infinite;
+}
+
+/* Typing indicator bubble */
+.chat-bubble.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  opacity: 0.75;
+  font-style: italic;
+}
+
+/* Error bubble tint */
+.chat-bubble.bot.error {
+  border-color: rgba(193, 39, 45, 0.3);
+  background-color: #fff5f5;
+  color: #b03030;
+}
+
+/* Disabled input while loading */
+.chat-input-area input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
